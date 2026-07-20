@@ -1,0 +1,351 @@
+import tkinter as tk
+from tkinter import ttk
+
+# =====================================================================
+# TU CLASE ORIGINAL (SIN CAMBIAR NI UNA SOLA LÍNEA DE CÓDIGO)
+# =====================================================================
+class AppConversorPremium:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Converter Pro")
+        self.root.geometry("400x640") # Proporción de pantalla móvil moderna
+        self.root.resizable(False, False)
+        self.root.configure(bg="#f4f6f9") # Fondo gris azulado sutil
+
+        # --- PALETA DE COLORES PREMIUM ---
+        self.COLOR_BG = "#f4f6f9"
+        self.COLOR_CARD = "#ffffff"
+        self.COLOR_PRIMARY = "#0a58ca"     # Azul vibrante de app
+        self.COLOR_TEXT_MAIN = "#1e293b"   # Gris oscuro sofisticado
+        self.COLOR_TEXT_MUTED = "#64748b"  # Gris secundario
+        self.COLOR_ACCENT = "#e2e8f0"      # Separadores y bordes
+
+        # Estilo para customizar los combobox nativos
+        self.estilo = ttk.Style()
+        self.estilo.theme_use('clam')
+        self.estilo.configure("TCombobox", fieldbackground=self.COLOR_CARD, background=self.COLOR_ACCENT, foreground=self.COLOR_TEXT_MAIN)
+
+        # --- AJUSTE DE CONTENEDORES ---
+        # Primero creamos la barra inferior fija en el root para reservar su espacio abajo
+        self.crear_barra_inferior()
+
+        # El contenedor superior ocupará el resto del espacio vertical de forma exacta
+        self.contenedor = tk.Frame(self.root, bg=self.COLOR_BG)
+        self.contenedor.pack(fill="both", expand=True)
+
+        self.pantallas = {}
+        self.crear_pantalla_inicio()
+        self.crear_pantalla_conversion()
+
+        self.mostrar_pantalla("inicio")
+
+    def mostrar_pantalla(self, nombre_pantalla, categoria=None):
+        frame = self.pantallas[nombre_pantalla]
+        frame.tkraise()
+        if categoria:
+            self.configurar_categoria(categoria)
+
+    # ==========================================
+    # PANTALLA 1: HOME (DASHBOARD)
+    # ==========================================
+    def crear_pantalla_inicio(self):
+        frame_inicio = tk.Frame(self.contenedor, bg=self.COLOR_BG)
+        self.pantallas["inicio"] = frame_inicio
+        frame_inicio.grid(row=0, column=0, sticky="nsew")
+
+        # Configurar grid de contenedor para que el frame se estire bien
+        self.contenedor.rowconfigure(0, weight=1)
+        self.contenedor.columnconfigure(0, weight=1)
+
+        # Header Superior
+        header = tk.Frame(frame_inicio, bg=self.COLOR_BG)
+        header.pack(fill="x", padx=24, pady=(25, 10))
+        
+        tk.Label(header, text="Converter", font=("Segoe UI", 18, "bold"), bg=self.COLOR_BG, fg=self.COLOR_TEXT_MAIN).pack(side="left")
+        tk.Label(header, text="⚙️", font=("Segoe UI", 14), bg=self.COLOR_BG, fg=self.COLOR_TEXT_MUTED).pack(side="right")
+
+        # Grid de Tarjetas
+        grid_frame = tk.Frame(frame_inicio, bg=self.COLOR_BG)
+        grid_frame.pack(padx=14, fill="both", expand=True)
+
+        categorias = [
+            ("LONGITUD", "📏", "longitud"),
+            ("PESO", "⚖️", "peso"),
+            ("TEMPERATURA", "🌡️", "temperatura"),
+            ("VELOCIDAD", "⚡", "velocidad")
+        ]
+
+        for i, (nombre, icono, clave) in enumerate(categorias):
+            fila = i // 2
+            columna = i % 2
+
+            # Tarjeta contenedor
+            card = tk.Frame(grid_frame, bg=self.COLOR_CARD, highlightbackground="#e2e8f0", highlightthickness=1, cursor="hand2")
+            card.grid(row=fila, column=columna, padx=10, pady=10, sticky="nsew")
+
+            # Contenedor del icono circular
+            icon_bg = tk.Frame(card, bg="#edf2f7", width=45, height=45)
+            icon_bg.pack_propagate(False)
+            icon_bg.pack(pady=(18, 8))
+            
+            lbl_ico = tk.Label(icon_bg, text=icono, font=("Segoe UI", 14), bg="#edf2f7")
+            lbl_ico.pack(expand=True)
+
+            lbl_nom = tk.Label(card, text=nombre, font=("Segoe UI", 9, "bold"), bg=self.COLOR_CARD, fg=self.COLOR_TEXT_MUTED)
+            lbl_nom.pack(pady=(0, 18))
+
+            # Eventos de click y hover corregidos para propagar el evento correctamente
+            for widget in (card, icon_bg, lbl_ico, lbl_nom):
+                widget.bind("<Button-1>", lambda e, c=clave: self.mostrar_pantalla("conversor", c))
+            
+            card.bind("<Enter>", lambda e, f=card: f.config(bg="#f8fafc"))
+            card.bind("<Leave>", lambda e, f=card: f.config(bg=self.COLOR_CARD))
+
+        grid_frame.columnconfigure(0, weight=1)
+        grid_frame.columnconfigure(1, weight=1)
+        grid_frame.rowconfigure(0, weight=1)
+        grid_frame.rowconfigure(1, weight=1)
+
+    # ==========================================
+    # PANTALLA 2: INTERFAZ DE CONVERSIÓN PREMIUM
+    # ==========================================
+    def crear_pantalla_conversion(self):
+        frame_conv = tk.Frame(self.contenedor, bg=self.COLOR_BG)
+        self.pantallas["conversor"] = frame_conv
+        frame_conv.grid(row=0, column=0, sticky="nsew")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+        # Barra Superior de navegación hacia atrás
+        top_bar = tk.Frame(frame_conv, bg=self.COLOR_BG)
+        top_bar.pack(fill="x", padx=20, pady=(20, 10))
+
+        tk.Button(top_bar, text="🡨", font=("Segoe UI", 14, "bold"), fg=self.COLOR_PRIMARY, bg=self.COLOR_BG, bd=0, activebackground=self.COLOR_BG, cursor="hand2", command=lambda: self.mostrar_pantalla("inicio")).pack(side="left")
+        self.lbl_titulo_cat = tk.Label(top_bar, text="Category", font=("Segoe UI", 14, "bold"), bg=self.COLOR_BG, fg=self.COLOR_TEXT_MAIN)
+        self.lbl_titulo_cat.pack(side="right")
+
+        # --- CAJA DE ORIGEN ---
+        box_origen = tk.Frame(frame_conv, bg=self.COLOR_CARD, highlightbackground=self.COLOR_ACCENT, highlightthickness=1)
+        box_origen.pack(fill="x", padx=20, pady=5, ipady=8)
+
+        self.combo_origen = ttk.Combobox(box_origen, state="readonly", font=("Segoe UI", 10, "bold"), width=15)
+        self.combo_origen.pack(side="left", padx=15)
+
+        self.entrada = tk.Entry(box_origen, font=("Segoe UI", 20, "bold"), justify="right", fg=self.COLOR_TEXT_MAIN, bg=self.COLOR_CARD, bd=0, width=10)
+        self.entrada.pack(side="right", padx=15)
+        self.entrada.insert(0, "1.00")
+
+        # Icono de intercambio
+        lbl_swap = tk.Label(frame_conv, text="⇅", font=("Segoe UI", 14), bg=self.COLOR_BG, fg=self.COLOR_PRIMARY)
+        lbl_swap.pack(pady=4)
+
+        # --- CAJA DE DESTINO ---
+        box_destino = tk.Frame(frame_conv, bg=self.COLOR_CARD, highlightbackground=self.COLOR_ACCENT, highlightthickness=1)
+        box_destino.pack(fill="x", padx=20, pady=5, ipady=8)
+
+        self.combo_destino = ttk.Combobox(box_destino, state="readonly", font=("Segoe UI", 10, "bold"), width=15)
+        self.combo_destino.pack(side="left", padx=15)
+
+        self.lbl_resultado = tk.Label(box_destino, text="0.00", font=("Segoe UI", 20, "bold"), justify="right", fg=self.COLOR_PRIMARY, bg=self.COLOR_CARD)
+        self.lbl_resultado.pack(side="right", padx=15)
+
+        # Botón de acción integrado
+        btn_calcular = tk.Button(frame_conv, text="Convert Now", font=("Segoe UI", 11, "bold"), bg=self.COLOR_PRIMARY, fg="white", bd=0, activebackground="#084298", activeforeground="white", cursor="hand2", command=self.ejecutar_calculo)
+        btn_calcular.pack(fill="x", padx=20, pady=20, ipady=10)
+
+    # ==========================================
+    # BARRA DE NAVEGACIÓN INFERIOR
+    # ==========================================
+    def crear_barra_inferior(self):
+        nav_bar = tk.Frame(self.root, bg=self.COLOR_CARD, height=60, highlightbackground=self.COLOR_ACCENT, highlightthickness=1)
+        nav_bar.pack_propagate(False)
+        nav_bar.pack(side="bottom", fill="x")
+
+        items = [("🏠", "Home"), ("🕒", "Historial")]
+        for icono, texto in items:
+            btn_nav = tk.Frame(nav_bar, bg=self.COLOR_CARD, cursor="hand2")
+            btn_nav.pack(side="left", expand=True, fill="both")
+            
+            lbl_ico = tk.Label(btn_nav, text=icono, font=("Segoe UI", 12), bg=self.COLOR_CARD, fg=self.COLOR_TEXT_MUTED)
+            lbl_ico.pack(pady=(8, 2))
+            lbl_txt = tk.Label(btn_nav, text=texto, font=("Segoe UI", 8), bg=self.COLOR_CARD, fg=self.COLOR_TEXT_MUTED)
+            lbl_txt.pack()
+
+            if texto == "Home":
+                lbl_ico.config(fg=self.COLOR_PRIMARY)
+                lbl_txt.config(fg=self.COLOR_PRIMARY, font=("Segoe UI", 8, "bold"))
+                btn_nav.bind("<Button-1>", lambda e: self.mostrar_pantalla("inicio"))
+                lbl_ico.bind("<Button-1>", lambda e: self.mostrar_pantalla("inicio"))
+                lbl_txt.bind("<Button-1>", lambda e: self.mostrar_pantalla("inicio"))
+
+    # ==========================================
+    # CONTROLADORES DE LÓGICA
+    # ==========================================
+    def configurar_categoria(self, categoria):
+        self.categoria_actual = categoria
+        self.lbl_resultado.config(text="0.00")
+
+        if categoria == "longitud":
+            self.lbl_titulo_cat.config(text="Longitud")
+            self.unidades = ["Kilometers (km)", "Meters (m)", "Centimeters (cm)", "Millimeters (mm)"]
+            self.factores = {"Kilometers (km)": 1000.0, "Meters (m)": 1.0, "Centimeters (cm)": 0.01, "Millimeters (mm)": 0.001}
+        elif categoria == "peso":
+            self.lbl_titulo_cat.config(text="Peso")
+            self.unidades = ["Kilograms (kg)", "Grams (g)", "Pounds (lb)"]
+            self.factores = {"Kilograms (kg)": 1.0, "Grams (g)": 0.001, "Pounds (lb)": 0.453592}
+        elif categoria == "temperatura":
+            self.lbl_titulo_cat.config(text="Temperatura")
+            self.unidades = ["Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)"]
+            self.factores = {}
+        elif categoria == "velocidad":
+            self.lbl_titulo_cat.config(text="Velocidad")
+            self.unidades = ["m/s", "km/h", "mph"]
+            self.factores = {"m/s": 1.0, "km/h": 0.277778, "mph": 0.44704}
+
+        self.combo_origen['values'] = self.unidades
+        self.combo_destino['values'] = self.unidades
+        self.combo_origen.set(self.unidades[0])
+        self.combo_destino.set(self.unidades[1])
+
+    def ejecutar_calculo(self):
+        try:
+            valor = float(self.entrada.get())
+            origen = self.combo_origen.get()
+            destino = self.combo_destino.get()
+
+            if self.categoria_actual == "temperatura":
+                resultado_final = self.convertir_temperatura(valor, origen, destino)
+            else:
+                valor_en_base = valor * self.factores[origen]
+                resultado_final = valor_en_base / self.factores[destino]
+
+            if resultado_final.is_integer():
+                self.lbl_resultado.config(text=f"{int(resultado_final)}")
+            else:
+                self.lbl_resultado.config(text=f"{resultado_final:.4f}".rstrip('0').rstrip('.'))
+        except ValueError:
+            self.lbl_resultado.config(text="Error")
+
+    def convertir_temperatura(self, valor, origen, destino):
+        if "Celsius" in origen: temp_c = valor
+        elif "Fahrenheit" in origen: temp_c = (valor - 32) * 5/9
+        elif "Kelvin" in origen: temp_c = valor - 273.15
+
+        if "Celsius" in destino: return temp_c
+        elif "Fahrenheit" in destino: return (temp_c * 9/5) + 32
+        elif "Kelvin" in destino: return temp_c + 273.15
+
+
+# =====================================================================
+# SOLUCIÓN: EXTENSIÓN PREMIUM DEL HISTORIAL (SIN ALTERAR TU CÓDIGO)
+# =====================================================================
+class AppConversorConHistorial(AppConversorPremium):
+    def __init__(self, root):
+        self.lista_historial = []  # Almacena los strings de conversión
+        super().__init__(root)     # Inicializa tu constructor original
+        
+        # 1. Crear pantalla para mostrar el historial
+        self.crear_pantalla_historial()
+        
+        # 2. Conectar dinámicamente los botones de la barra inferior del historial
+        self.conectar_botones_historial()
+
+    def crear_pantalla_historial(self):
+        # Crear frame contenedor y registrarlo en tu diccionario existente
+        frame_hist = tk.Frame(self.contenedor, bg=self.COLOR_BG)
+        self.pantallas["historial"] = frame_hist
+        frame_hist.grid(row=0, column=0, sticky="nsew")
+
+        # Header Superior
+        header = tk.Frame(frame_hist, bg=self.COLOR_BG)
+        header.pack(fill="x", padx=20, pady=(20, 10))
+
+        tk.Button(header, text="🡨", font=("Segoe UI", 14, "bold"), fg=self.COLOR_PRIMARY, 
+                  bg=self.COLOR_BG, bd=0, activebackground=self.COLOR_BG, cursor="hand2", 
+                  command=lambda: self.mostrar_pantalla("inicio")).pack(side="left")
+
+        tk.Label(header, text="Historial de Conversión", font=("Segoe UI", 14, "bold"), 
+                 bg=self.COLOR_BG, fg=self.COLOR_TEXT_MAIN).pack(side="right")
+
+        # Contenedor con scroll para las conversiones
+        canvas = tk.Canvas(frame_hist, bg=self.COLOR_BG, highlightthickness=0)
+        scrollbar = ttk.Scrollbar(frame_hist, orient="vertical", command=canvas.yview)
+        self.scrollable_frame = tk.Frame(canvas, bg=self.COLOR_BG)
+
+        self.scrollable_frame.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
+        )
+
+        canvas.create_window((0, 0), window=self.scrollable_frame, anchor="nw", width=360)
+        canvas.configure(yscrollcommand=scrollbar.set)
+
+        canvas.pack(side="left", fill="both", expand=True, padx=(20, 0), pady=10)
+        scrollbar.pack(side="right", fill="y", padx=(0, 10), pady=10)
+
+    def conectar_botones_historial(self):
+        # Buscamos en los widgets de la barra inferior (que fue creada en super().__init__)
+        # para encontrar el Frame correspondiente al botón "Historial" y asignarle los eventos.
+        for nav_bar in self.root.winfo_children():
+            if isinstance(nav_bar, tk.Frame) and nav_bar.winfo_name() != self.contenedor.winfo_name():
+                for btn_nav in nav_bar.winfo_children():
+                    if isinstance(btn_nav, tk.Frame):
+                        # Verificamos si contiene la etiqueta "Historial"
+                        contiene_historial = False
+                        for child in btn_nav.winfo_children():
+                            if isinstance(child, tk.Label) and child.cget("text") in ("🕒", "Historial"):
+                                contiene_historial = True
+                                break
+                        
+                        if contiene_historial:
+                            # Re-asociamos los clics de este frame y sus Labels al historial
+                            for widget in [btn_nav] + list(btn_nav.winfo_children()):
+                                widget.bind("<Button-1>", lambda e: self.mostrar_pantalla_historial())
+
+    def mostrar_pantalla_historial(self):
+        # Limpiar lista gráfica anterior
+        for widget in self.scrollable_frame.winfo_children():
+            widget.destroy()
+
+        if not self.lista_historial:
+            lbl_vacio = tk.Label(self.scrollable_frame, text="No hay conversiones guardadas.", 
+                                 font=("Segoe UI", 10, "italic"), bg=self.COLOR_BG, fg=self.COLOR_TEXT_MUTED)
+            lbl_vacio.pack(pady=40)
+        else:
+            # Añadir cada registro en tarjetas sofisticadas
+            for registro in reversed(self.lista_historial):
+                card = tk.Frame(self.scrollable_frame, bg=self.COLOR_CARD, 
+                                highlightbackground=self.COLOR_ACCENT, highlightthickness=1)
+                card.pack(fill="x", pady=6, ipady=8, padx=5)
+
+                # Icono decorativo de conversión de unidad
+                lbl_ico = tk.Label(card, text="🔄", font=("Segoe UI", 12), bg=self.COLOR_CARD, fg=self.COLOR_PRIMARY)
+                lbl_ico.pack(side="left", padx=10)
+
+                lbl_info = tk.Label(card, text=registro, font=("Segoe UI", 9, "bold"), 
+                                    bg=self.COLOR_CARD, fg=self.COLOR_TEXT_MAIN, justify="left")
+                lbl_info.pack(side="left", fill="x", expand=True)
+
+        self.mostrar_pantalla("historial")
+
+    def ejecutar_calculo(self):
+        # Interceptamos la ejecución original para extraer datos de manera exitosa
+        super().ejecutar_calculo()
+        
+        # Si la operación fue exitosa (no dice "Error") guardamos en la lista
+        resultado = self.lbl_resultado.cget("text")
+        if resultado != "Error" and resultado != "0.00":
+            valor_origen = self.entrada.get()
+            unidad_origen = self.combo_origen.get()
+            unidad_destino = self.combo_destino.get()
+            
+            formato_registro = f"{valor_origen} {unidad_origen}\n= {resultado} {unidad_destino}"
+            
+            # Evitar registrar duplicados idénticos consecutivos
+            if not self.lista_historial or self.lista_historial[-1] != formato_registro:
+                self.lista_historial.append(formato_registro)
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    # Ejecutamos la clase extendida en lugar de la original
+    app = AppConversorConHistorial(root)
+    root.mainloop()
